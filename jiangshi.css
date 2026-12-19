@@ -8,8 +8,8 @@
 /* 工程實績 */
 .filters{flex-wrap:wrap}
 .filters button{white-space:nowrap}
-.ebc-photo,.xizhi-photo,.transformer-photo{background:#ede9e1;overflow:hidden}
-.ebc-photo img,.xizhi-photo img,.transformer-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 33%;position:absolute;inset:0}
+.ebc-photo,.xizhi-photo,.transformer-photo,.linkou-photo{background:#ede9e1;overflow:hidden}
+.ebc-photo img,.xizhi-photo img,.transformer-photo img,.linkou-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 33%;position:absolute;inset:0}
 .portfolio h3{display:flex;align-items:baseline;justify-content:space-between;gap:.4em}
 .portfolio h3 span{font-family:Arial,sans-serif;font-weight:400}
 @media(max-width:500px){
@@ -39,9 +39,15 @@
 /* 工程實績沿用雙欄網格，手機改為單欄。 */
 .transformer-photo img{object-position:50% 43%}
 .xizhi-photo img{object-position:50% 19%}
-.xizhi-title,.transformer-title{container-type:inline-size}
+.xizhi-title,.transformer-title,.linkou-title{container-type:inline-size}
 .xizhi-title h1{font-size:clamp(22px,7.5cqi,42px)}
-.transformer-title h1{font-size:clamp(22px,8.85cqi,48px)}
+.transformer-title h1,.linkou-title h1{font-size:clamp(22px,8.85cqi,48px)}
+.linkou-photo img{object-position:50% 44%}
+@media(min-width:721px){
+  .portfolio .linkou-card:not([hidden]){grid-row:span 2;display:flex;flex-direction:column}
+  .portfolio .linkou-photo{flex:1;min-height:0;aspect-ratio:auto}
+}
 @media(max-width:720px){
+  .portfolio .linkou-photo{aspect-ratio:4/5}
   .portfolio h3{font-size:clamp(18px,6.2vw,23px)}
 }
