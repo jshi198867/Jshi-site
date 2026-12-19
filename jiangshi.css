@@ -4,3 +4,44 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 @media(max-width:400px){.hero p{font-size:12px}.brand{letter-spacing:1px}}
+
+/* 工程實績 */
+.filters{flex-wrap:wrap}
+.filters button{white-space:nowrap}
+.ebc-photo{background:#ede9e1;overflow:hidden}
+.ebc-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 33%;position:absolute;inset:0}
+.portfolio h3{display:flex;align-items:baseline;justify-content:space-between;gap:.4em}
+.portfolio h3 span{font-family:Arial,sans-serif;font-weight:400}
+@media(min-width:901px){
+  .portfolio{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
+  .portfolio h3{font-size:clamp(19px,1.95vw,23px)}
+  .portfolio:has(> [hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:721px) and (max-width:900px){
+  .portfolio:not(:has(> [hidden])) .card[data-cat="弱電工程"]{grid-row:span 2;display:flex;flex-direction:column}
+  .portfolio .card[hidden]{display:none}
+  .portfolio .ebc-photo{flex:1;min-height:196px}
+}
+@media(max-width:500px){
+  .filters{display:grid;grid-template-columns:.7fr repeat(3,1fr);gap:6px}
+  .filters button{font-size:clamp(13px,3.6vw,16px);padding:9px 1px}
+}
+.project-detail{display:grid;grid-template-columns:minmax(0, .94fr) minmax(0, 1fr);column-gap:7%;max-width:1110px;grid-template-areas:"photo title" "photo copy";grid-template-rows:auto auto;padding:clamp(36px,5vw,74px) 0}
+.project-title{grid-area:title;align-self:end}
+.project-title h1{margin:12px 0 0}
+.project-detail figure{grid-area:photo;align-self:center;margin:0}
+.project-detail figure a{position:relative;display:block;cursor:zoom-in}
+.project-detail figure img{display:block;width:100%;height:auto}
+.project-detail figure span{position:absolute;bottom:12px;right:12px;background:#21190fc9;color:white;font-size:13px;padding:6px 12px}
+.project-detail figcaption{color:#746759;font-size:13px;line-height:1.6;margin-top:10px}
+.project-copy{grid-area:copy;align-self:start}
+.project-copy p{margin:16px 0 24px}
+.project-copy dl{border-top:1px solid var(--line);margin:0}
+.project-copy dt{color:#764826;font-weight:600;margin:14px 0 3px;letter-spacing:.06em}
+.project-copy dd{border-bottom:1px solid var(--line);margin:0;padding-bottom:14px;color:#544e47}
+.project-links{display:flex;align-items:center;flex-wrap:wrap;gap:20px 26px;margin-top:28px}
+@media(max-width:800px){
+  .project-detail{max-width:560px;grid-template-columns:1fr;grid-template-areas:"title" "photo" "copy";row-gap:20px}
+  .project-title h1{font-size:clamp(30px,8.5vw,42px);margin-top:6px}
+  .project-copy p{margin-top:0}
+}
