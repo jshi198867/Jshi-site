@@ -8,12 +8,12 @@
 /* 工程實績 */
 .filters{flex-wrap:wrap}
 .filters button{white-space:nowrap}
-.ebc-photo{background:#ede9e1;overflow:hidden}
-.ebc-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 33%;position:absolute;inset:0}
+.ebc-photo,.xizhi-photo{background:#ede9e1;overflow:hidden}
+.ebc-photo img,.xizhi-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 33%;position:absolute;inset:0}
 .portfolio h3{display:flex;align-items:baseline;justify-content:space-between;gap:.4em}
 .portfolio h3 span{font-family:Arial,sans-serif;font-weight:400}
 @media(max-width:500px){
-  .filters{display:grid;grid-template-columns:.7fr repeat(2,1fr);gap:6px}
+  .filters{display:grid;grid-template-columns:.7fr repeat(3,1fr);gap:6px}
   .filters button{font-size:clamp(13px,3.6vw,16px);padding:9px 1px}
 }
 .project-detail{display:grid;grid-template-columns:minmax(0, .94fr) minmax(0, 1fr);column-gap:7%;max-width:1110px;grid-template-areas:"photo title" "photo copy";grid-template-rows:auto auto;padding:clamp(36px,5vw,74px) 0}
@@ -34,4 +34,20 @@
   .project-detail{max-width:560px;grid-template-columns:1fr;grid-template-areas:"title" "photo" "copy";row-gap:20px}
   .project-title h1{font-size:clamp(30px,8.5vw,42px);margin-top:6px}
   .project-copy p{margin-top:0}
+}
+
+/* 三筆工程並列時，保持照片比例並配合長標題。 */
+.xizhi-photo img{object-position:50% 19%}
+.xizhi-title{container-type:inline-size}
+.xizhi-title h1{font-size:clamp(22px,7.5cqi,42px)}
+@media(min-width:960px){
+  .portfolio:not(:has(> [hidden])){grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
+  .portfolio h3{font-size:clamp(18px,1.84vw,23px)}
+}
+@media(min-width:721px) and (max-width:959px){
+  .portfolio:not(:has(> [hidden])) .card[data-cat="電力工程"]{grid-row:span 2;display:flex;flex-direction:column}
+  .portfolio .xizhi-photo{flex:1;min-height:196px}
+}
+@media(max-width:720px){
+  .portfolio h3{font-size:clamp(18px,6.2vw,23px)}
 }
