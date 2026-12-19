@@ -10,16 +10,20 @@
 .filters button{white-space:nowrap}
 .ebc-photo,.xizhi-photo,.transformer-photo,.linkou-photo{background:#ede9e1;overflow:hidden}
 .ebc-photo img,.xizhi-photo img,.transformer-photo img,.linkou-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 33%;position:absolute;inset:0}
-.portfolio h3{display:flex;align-items:baseline;justify-content:space-between;gap:.4em}
+.portfolio{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(18px,2vw,26px)}
+.portfolio .photo{aspect-ratio:1.6}
+.portfolio .photo small{font-size:12px;line-height:1.5;padding:4px 10px}
+.portfolio em{font-size:13px;margin-top:15px}
+.portfolio h3{display:flex;align-items:baseline;justify-content:space-between;gap:.4em;margin:7px 0 0;font-size:clamp(17px,1.75vw,21px);letter-spacing:.035em;text-wrap:balance}
 .portfolio h3 span{font-family:Arial,sans-serif;font-weight:400}
 @media(max-width:500px){
   .filters{display:grid;grid-template-columns:.7fr repeat(3,1fr);gap:6px}
   .filters button{font-size:clamp(13px,3.6vw,16px);padding:9px 1px}
 }
-.project-detail{display:grid;grid-template-columns:minmax(0, .94fr) minmax(0, 1fr);column-gap:7%;max-width:1110px;grid-template-areas:"photo title" "photo copy";grid-template-rows:auto auto;padding:clamp(36px,5vw,74px) 0}
+.project-detail{display:grid;grid-template-columns:minmax(0, .94fr) minmax(0, 1fr);column-gap:6%;max-width:1020px;grid-template-areas:"photo title" "photo copy";grid-template-rows:auto auto;padding:clamp(36px,5vw,74px) 0}
 .project-title{grid-area:title;align-self:end}
 .project-title h1{margin:12px 0 0}
-.project-detail figure{grid-area:photo;align-self:center;margin:0}
+.project-detail figure{grid-area:photo;place-self:center;width:100%;max-width:420px;margin:0}
 .project-detail figure a{position:relative;display:block;cursor:zoom-in}
 .project-detail figure img{display:block;width:100%;height:auto}
 .project-detail figure span{position:absolute;bottom:12px;right:12px;background:#21190fc9;color:white;font-size:13px;padding:6px 12px}
@@ -33,21 +37,34 @@
 @media(max-width:800px){
   .project-detail{max-width:560px;grid-template-columns:1fr;grid-template-areas:"title" "photo" "copy";row-gap:20px}
   .project-title h1{font-size:clamp(30px,8.5vw,42px);margin-top:6px}
+  .project-detail figure:has(img[height="1448"]){max-width:clamp(260px,68vw,320px)}
   .project-copy p{margin-top:0}
 }
 
-/* 工程實績沿用雙欄網格，手機改為單欄。 */
+/* 縮圖取景與案例標題 */
 .transformer-photo img{object-position:50% 43%}
 .xizhi-photo img{object-position:50% 19%}
 .xizhi-title,.transformer-title,.linkou-title{container-type:inline-size}
 .xizhi-title h1{font-size:clamp(22px,7.5cqi,42px)}
 .transformer-title h1,.linkou-title h1{font-size:clamp(22px,8.85cqi,48px)}
-.linkou-photo img{object-position:50% 44%}
-@media(min-width:721px){
-  .portfolio .linkou-card:not([hidden]){grid-row:span 2;display:flex;flex-direction:column}
-  .portfolio .linkou-photo{flex:1;min-height:0;aspect-ratio:auto}
+.linkou-photo img{object-position:50% 32%}
+
+@media(max-width:919px){
+  .portfolio{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
 }
-@media(max-width:720px){
-  .portfolio .linkou-photo{aspect-ratio:4/5}
-  .portfolio h3{font-size:clamp(18px,6.2vw,23px)}
+@media(max-width:599px){
+  .portfolio{grid-template-columns:1fr;gap:0}
+  .portfolio .card:not([hidden]){
+    display:grid;
+    grid-template-columns:clamp(100px,31vw,150px) minmax(0,1fr);
+    grid-template-rows:auto auto;
+    column-gap:clamp(12px,3.6vw,18px);
+    padding-bottom:15px;
+    border-bottom:1px solid var(--line)
+  }
+  .portfolio .card:not([hidden]) ~ .card:not([hidden]){margin-top:15px}
+  .portfolio .photo{grid-row:1/3;align-self:center;aspect-ratio:4/3}
+  .portfolio .photo small{font-size:11px;line-height:1.4;padding:3px 6px}
+  .portfolio em{align-self:end;font-size:12px;line-height:1.45;margin:0}
+  .portfolio h3{align-self:start;font-size:clamp(16px,4.35vw,18px);line-height:1.45;margin-top:5px;letter-spacing:.015em;gap:.2em}
 }
